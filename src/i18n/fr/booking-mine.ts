@@ -12,6 +12,7 @@ export const mine: typeof en = {
   physio: "Kiné",
   back: "Toutes vos réservations",
   bookingBy: "Réservation par Kinora",
+  paidOnly: "Payée par carte.",
   headlines: {
     confirmed: {
       title: "Votre séance est réservée",

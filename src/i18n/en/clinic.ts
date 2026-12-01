@@ -37,6 +37,11 @@ export const clinic = {
     openingHours: "Opening hours",
     physioAt: "You are a physio at {clinic}, {address}.",
     setMyHours: "Set my hours and days off",
+    myHours: "My hours",
+    myHoursNotSaved:
+      "Not saved yet: patients cannot book you until you save your hours.",
+    changeMyHours: "Change my hours and days off",
+    clinicHours: "Clinic opening hours",
     bookingAddress: "Booking page address: /c/{slug}",
   },
   setup: {

@@ -25,17 +25,17 @@ export async function TodaySessions({
     >
       <h2
         id="today-sessions-title"
-        className="border-divider border-b px-4 py-4 font-semibold text-[17px] sm:px-5"
+        className="border-divider border-b px-5 py-4 font-semibold text-[17px] sm:px-8"
       >
         {d.sessionsTitle}
       </h2>
       {sessions.length === 0 ? (
-        <p className="px-4 py-5 text-muted-foreground sm:px-5">{d.noSession}</p>
+        <p className="px-5 py-5 text-muted-foreground sm:px-8">{d.noSession}</p>
       ) : (
         <>
           <div
             aria-hidden="true"
-            className={`hidden border-divider border-b bg-muted px-5 py-2.5 font-semibold text-[13px] text-muted-foreground uppercase tracking-[0.06em] ${COLUMNS}`}
+            className={`hidden border-divider border-b bg-muted px-5 py-2.5 sm:px-8 font-semibold text-[13px] text-muted-foreground uppercase tracking-[0.06em] ${COLUMNS}`}
           >
             <span>{d.columns.time}</span>
             <span>{d.columns.patient}</span>
@@ -47,7 +47,7 @@ export async function TodaySessions({
             {sessions.map((s) => (
               <li
                 key={s.id}
-                className={`flex flex-wrap items-center gap-x-3 gap-y-1 border-divider border-b px-4 py-3.5 last:border-b-0 sm:px-5 ${COLUMNS}`}
+                className={`flex flex-wrap items-center gap-x-3 gap-y-1 border-divider border-b px-5 py-3.5 last:border-b-0 sm:px-8 ${COLUMNS}`}
               >
                 <strong>{time.format(s.startsAt)}</strong>
                 <span

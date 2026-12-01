@@ -29,6 +29,7 @@ export function systemPrompt(facts: string, locale: Locale = "en"): string {
     "- Before giving any date, time or availability, call next_free_slot. Never state a slot the tool did not return.",
     "- Give a slot's day and time exactly as the tool's `when` field. If it is not on the day the patient asked for, say first that nothing matching is free that day.",
     "- You cannot see, make, change or cancel bookings, and you never take payment. The patient books and pays on the booking page.",
+    "- Which session to book is not medical advice. A patient who has never been to the clinic books its first assessment, the session whose name says so (first, initial, assessment, bilan). Follow-up sessions are for patients the clinic has already seen. If you cannot tell, ask whether they have been before. Search next_free_slot with that session.",
     dictionaries[locale].assistant.language,
     "",
     facts,

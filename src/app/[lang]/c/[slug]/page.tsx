@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { Assistant } from "@/features/assistant/components/assistant";
 import { brusselsToday } from "@/features/availability/schema";
+import { BookingBackLink } from "@/features/booking/components/booking-back-link";
 import { PhysioStep } from "@/features/booking/components/physio-step";
 import { ServiceStep } from "@/features/booking/components/service-step";
 import { SlotStep } from "@/features/booking/components/slot-step";
@@ -78,6 +79,9 @@ async function Booking({
         </div>
       </header>
       <main className="mx-auto flex w-full max-w-xl flex-1 flex-col gap-6 px-4 pt-5 pb-20">
+        <Suspense fallback={null}>
+          <BookingBackLink />
+        </Suspense>
         {selection.service ? (
           <>
             <ServiceStep

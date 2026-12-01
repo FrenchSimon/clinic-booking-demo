@@ -11,6 +11,7 @@ export const booking: typeof en = {
     busy: "Trop de tentatives. Patientez une minute, puis réessayez.",
   },
   anyPhysio: "Peu importe le kiné",
+  backToClinic: "Retour à l’espace cabinet",
   notOpen:
     "La réservation en ligne n’est pas encore ouverte chez {clinic}. Revenez bientôt.",
   steps: { session: "Prestation", physio: "Kiné", time: "Jour et heure" },

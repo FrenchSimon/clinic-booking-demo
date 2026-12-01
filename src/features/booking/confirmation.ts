@@ -46,10 +46,13 @@ export async function queueConfirmationEmail(
     kind: "booking_confirmation",
     dedupeKey: `booking_confirmation:${booking.id}`,
     to: booking.patientEmail ?? DEMO_VISITOR_EMAIL,
-    content: confirmationEmail({
-      ...booking,
-      locale: patientLocale(booking.locale),
-      link: `${origin}/bookings/${booking.id}`,
-    }),
+    content: confirmationEmail(
+      {
+        ...booking,
+        locale: patientLocale(booking.locale),
+        link: `${origin}/bookings/${booking.id}`,
+      },
+      new Date(),
+    ),
   });
 }

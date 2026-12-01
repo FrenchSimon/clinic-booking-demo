@@ -13,7 +13,7 @@ export const meta: typeof enMeta = {
 
 export const bar: typeof enBar = {
   label: "À propos de cette démo",
-  title: "Démo de portfolio · cabinet fictif",
+  title: "Cabinet fictif · site réalisé par Simon Dabin",
   readCode: "Voir le code",
   newTab: " (s’ouvre dans un nouvel onglet)",
   languages: "Langue",

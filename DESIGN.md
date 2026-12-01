@@ -48,11 +48,12 @@ Always a label, never a color alone.
 - Touch targets at least 44px tall. Main calls to action 52px.
 - Small uppercase labels: 13 to 15px, letter spacing 0.06 to 0.08em, weight 600, oak `#7A5232`.
 - No shadows. Separation comes from borders and from the white cards on the warm background.
-- Generous spacing: 16 to 24px inside cards, 24 to 32px between blocks.
+- Generous spacing: 24 to 32px between blocks. Inside every card, lists included, 20px on a phone and 32px from `sm:`, so texts in stacked cards line up (2026-12-01).
+- Clinic space: the content is as wide as the top bar (`max-w-5xl`), so the portfolio bar, the top bar and the cards share the same edges (2026-12-01).
 
 ## Navigation
 
-- Portfolio bar (a change from the mockup, decided after approval, redrawn on 2026-11-18): a dark bar above every page, on two lines at every width. Line 1: "Portfolio demo · fictional clinic", muted, and on the right the language switch "FR | EN" (current one bold and underlined, `aria-current="true"`, each link 44px tall). Line 2: "Read the code ↗" on the left; on the right "Try the demo", or inside a demo clinic the role menu then "Outbox" with a badge counting its emails (hidden at 0). It speaks to people evaluating the demo, so the product pages below never link to the source code.
+- Portfolio bar (a change from the mockup, decided after approval, redrawn on 2026-11-18): a dark bar above every page, on two lines at every width. Line 1: "Fictional clinic · built by Simon Dabin" (changed on 2026-12-01), muted, and on the right the language switch "FR | EN" (current one bold and underlined, `aria-current="true"`, each link 44px tall). Line 2: "Read the code ↗" on the left; on the right "Try the demo", or inside a demo clinic the role menu then "Outbox" with a badge counting its emails (hidden at 0). It speaks to people evaluating the demo, so the product pages below never link to the source code.
 - Clinic space: top bar with the Kinora logo and the clinic name, then pill tabs (Today, Agenda, Patients, Services, Outbox), the current one in soft green with `aria-current="page"`. On a phone the tabs scroll sideways.
 - Role menu (demo clinics): a pill button with the current role and a chevron ("Owner ▾", `aria-haspopup="menu"`). It opens a white panel under it, aligned right: "View the demo as", then Owner, Practitioner, Patient, at least 44px each; the current one in soft green, bold, with a check. Closed by a click outside, Escape or a choice; arrow keys move between roles. The panel is the one element with a shadow (`0 8px 24px rgba(30,43,36,.16)`): it floats over the page.
 - Clinic space top bar: on a phone, the Kinora logo and "Log out" only, the clinic name from `sm:`.
@@ -63,7 +64,7 @@ Always a label, never a color alone.
 
 1. **Kinora home**: hero, one product call to action ("Create a clinic account"), three feature columns (paid when booked, refunded on its own, reminded once). The mockup's "Try the demo" and "Read the code" moved to the portfolio bar.
 2. **Owner dashboard**: demo bar, tabs, four stat cards, "Today's sessions" table with a header row Time · Patient · Session · Physio · Status and status pills. No AI chat here.
-3. **Maison Tilleul booking page, phone**: the three steps, the summary bar, and a floating "Questions? Ask us" button above it.
+3. **Maison Tilleul booking page, phone**: the three steps, the summary bar, and a floating round chat button above it, icon only, labelled "Questions? Ask us" for screen readers and as a tooltip (2026-12-01).
 4. **Maison Tilleul assistant, phone**: the chat (checklist item 18).
 
 ## Assistant (checklist item 18, patients only)

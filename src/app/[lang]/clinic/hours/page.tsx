@@ -58,6 +58,7 @@ async function Hours() {
             saving: h.saving,
             save: h.save,
           }}
+          hours={{ days: t.clinic.days, ...t.clinic.hours }}
         />
       </section>
       <section

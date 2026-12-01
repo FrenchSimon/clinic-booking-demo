@@ -34,6 +34,11 @@ export const clinic: typeof en = {
     openingHours: "Heures d’ouverture",
     physioAt: "Vous êtes kiné chez {clinic}, {address}.",
     setMyHours: "Définir mes horaires et mes congés",
+    myHours: "Mes horaires",
+    myHoursNotSaved:
+      "Pas encore enregistrés\u00a0: les patients ne peuvent pas vous réserver tant que vous n’avez pas enregistré vos horaires.",
+    changeMyHours: "Modifier mes horaires et mes congés",
+    clinicHours: "Heures d’ouverture du cabinet",
     bookingAddress: "Adresse de la page de réservation\u00a0: /c/{slug}",
   },
   setup: {

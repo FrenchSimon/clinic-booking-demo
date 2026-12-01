@@ -1,7 +1,14 @@
 import { getDictionary } from "@/i18n/server";
 import { DAYS, type OpeningHours } from "../schema";
 
-export async function OpeningHoursList({ hours }: { hours: OpeningHours }) {
+/** One line per weekday; `closedLabel` replaces "Closed", as for a physio's day without patients. */
+export async function OpeningHoursList({
+  hours,
+  closedLabel,
+}: {
+  hours: OpeningHours;
+  closedLabel?: string;
+}) {
   const { t } = await getDictionary();
   return (
     <dl className="flex flex-col">
@@ -16,7 +23,9 @@ export async function OpeningHoursList({ hours }: { hours: OpeningHours }) {
             <dd
               className={`tabular-nums ${h.open ? "" : "text-muted-foreground"}`}
             >
-              {h.open ? `${h.from}–${h.to}` : t.clinic.hours.closed}
+              {h.open
+                ? `${h.from}–${h.to}`
+                : (closedLabel ?? t.clinic.hours.closed)}
             </dd>
           </div>
         );

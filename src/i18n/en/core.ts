@@ -10,7 +10,7 @@ export const meta = {
 
 export const bar = {
   label: "About this demo",
-  title: "Portfolio demo · fictional clinic",
+  title: "Fictional clinic · built by Simon Dabin",
   readCode: "Read the code",
   newTab: " (opens in a new tab)",
   languages: "Language",

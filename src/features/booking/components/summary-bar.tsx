@@ -43,12 +43,12 @@ export async function SummaryBar({
   return (
     <div className="sticky bottom-0 border-t bg-card">
       {/* Always against the right edge of the window, never centred with the
-          content. Below 1280 px it floats just above the bar; from 1280 px (xl)
-          the side margins are wider than the button, even with the longer
-          French label, so it sits inside the bar's empty right margin. */}
+          content. On a phone it floats just above the bar; from 768 px (md) the
+          side margins are wider than the 56 px round button, so it sits inside
+          the bar's empty right margin. */}
       {floating && (
-        <div className="pointer-events-none absolute inset-x-0 bottom-full xl:top-0 xl:bottom-0">
-          <div className="flex h-full w-full items-end justify-end px-4 pb-4 xl:items-center xl:px-8 xl:pb-0">
+        <div className="pointer-events-none absolute inset-x-0 bottom-full md:top-0 md:bottom-0">
+          <div className="flex h-full w-full items-end justify-end px-4 pb-4 md:items-center md:px-8 md:pb-0">
             <div className="pointer-events-auto">{floating}</div>
           </div>
         </div>

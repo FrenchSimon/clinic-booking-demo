@@ -32,7 +32,7 @@ export async function UpcomingBookings({
         <li key={b.id} className="border-divider border-b last:border-b-0">
           <Link
             href={`/clinic/bookings/${b.id}`}
-            className="flex min-h-11 flex-col gap-1 p-4 focus-visible:bg-muted sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-5"
+            className="flex min-h-11 flex-col gap-1 px-5 py-4 focus-visible:bg-muted sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-8"
           >
             <span className="flex min-w-0 flex-col gap-0.5">
               <span className="font-semibold">{when.format(b.startsAt)}</span>
