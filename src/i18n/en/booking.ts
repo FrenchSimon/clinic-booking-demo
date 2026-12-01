@@ -11,6 +11,7 @@ export const booking = {
     busy: "Too many attempts. Wait a minute and try again.",
   } as Record<string, string>,
   anyPhysio: "Any physio",
+  backToClinic: "Back to the clinic space",
   notOpen: "Online booking is not open yet at {clinic}. Please come back soon.",
   steps: { session: "Session", physio: "Physio", time: "Day and time" },
   any: "Any",
