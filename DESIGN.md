@@ -64,7 +64,7 @@ Always a label, never a color alone.
 
 1. **Kinora home**: hero, one product call to action ("Create a clinic account"), three feature columns (paid when booked, refunded on its own, reminded once). The mockup's "Try the demo" and "Read the code" moved to the portfolio bar.
 2. **Owner dashboard**: demo bar, tabs, four stat cards, "Today's sessions" table with a header row Time · Patient · Session · Physio · Status and status pills. No AI chat here.
-3. **Maison Tilleul booking page, phone**: the three steps, the summary bar, and a floating "Questions? Ask us" button above it.
+3. **Maison Tilleul booking page, phone**: the three steps, the summary bar, and a floating round chat button above it, icon only, labelled "Questions? Ask us" for screen readers and as a tooltip (2026-12-01).
 4. **Maison Tilleul assistant, phone**: the chat (checklist item 18).
 
 ## Assistant (checklist item 18, patients only)

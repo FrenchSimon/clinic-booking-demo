@@ -80,10 +80,12 @@ export function AssistantChat({
         type="button"
         aria-haspopup="dialog"
         onClick={() => dialog.current?.showModal()}
-        className="inline-flex min-h-13 items-center gap-2.5 rounded-full bg-foreground py-0 pr-5 pl-4 font-semibold text-background shadow-lg"
+        title={t.open}
+        className="inline-flex size-14 items-center justify-center rounded-full bg-foreground text-background shadow-lg"
       >
-        <MessageCircle aria-hidden className="size-5" />
-        {t.open}
+        {/* Icon only, so it covers less of the page: the label is for screen readers and the tooltip. */}
+        <MessageCircle aria-hidden className="size-6" />
+        <span className="sr-only">{t.open}</span>
       </button>
       <dialog
         ref={dialog}
