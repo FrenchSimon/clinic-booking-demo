@@ -26,7 +26,7 @@ async function Services() {
 
   return (
     <ClinicShell clinic={clinic} tabs={{ current: "services", role: "owner" }}>
-      <div className="flex flex-wrap items-end justify-between gap-4">
+      <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex flex-col gap-1">
           <h1 className="font-heading font-normal text-3xl sm:text-4xl">
             {t.team.services.title}

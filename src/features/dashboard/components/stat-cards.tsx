@@ -61,8 +61,9 @@ function Card({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex flex-col gap-1.5 rounded-[14px] border bg-card px-4 py-4 sm:px-5">
-      <dt className="text-muted-foreground text-sm">{label}</dt>
+    <div className="flex flex-col gap-1.5 rounded-[14px] border bg-card px-5 py-4 sm:px-8">
+      {/* Two lines from `md:`, so the four values stay on one row when a label wraps. */}
+      <dt className="text-muted-foreground text-sm md:min-h-[2lh]">{label}</dt>
       <dd className="font-heading font-semibold text-3xl sm:text-[34px]">
         {value}
       </dd>

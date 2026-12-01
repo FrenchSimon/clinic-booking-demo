@@ -15,7 +15,7 @@ export async function SessionList({ sessions }: { sessions: AgendaSession[] }) {
       {sessions.map((s) => (
         <li
           key={s.id}
-          className="flex flex-wrap items-center gap-x-3 gap-y-1 border-divider border-b px-4 py-3.5 last:border-b-0 sm:grid sm:grid-cols-[64px_1.3fr_1fr_150px] sm:gap-4 sm:px-5"
+          className="flex flex-wrap items-center gap-x-3 gap-y-1 border-divider border-b px-5 py-3.5 last:border-b-0 sm:grid sm:grid-cols-[64px_1.3fr_1fr_150px] sm:gap-4 sm:px-8"
         >
           <strong>{time.format(s.startsAt)}</strong>
           <span

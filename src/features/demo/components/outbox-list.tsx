@@ -33,7 +33,7 @@ export function OutboxList({
       {emails.map((email) => (
         <li key={email.id} className="rounded-[14px] border bg-card">
           <details className="group">
-            <summary className="flex min-h-11 cursor-pointer list-none flex-col gap-1 px-4 py-3.5 sm:px-5">
+            <summary className="flex min-h-11 cursor-pointer list-none flex-col gap-1 px-5 py-3.5 sm:px-8">
               <span className="flex flex-wrap items-baseline justify-between gap-x-3 text-muted-foreground text-sm">
                 <span className="font-semibold text-foreground">
                   {t.kinds[email.kind]}
@@ -50,7 +50,7 @@ export function OutboxList({
                 {t.read}
               </span>
             </summary>
-            <p className="whitespace-pre-line break-words border-divider border-t px-4 py-3.5 text-sm sm:px-5">
+            <p className="whitespace-pre-line break-words border-divider border-t px-5 py-3.5 text-sm sm:px-8">
               {email.text}
             </p>
           </details>

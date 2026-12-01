@@ -45,12 +45,12 @@ export async function PhysioAgenda({
       >
         <h2
           id="agenda-today-title"
-          className="border-divider border-b px-4 py-4 font-semibold text-[17px] sm:px-5"
+          className="border-divider border-b px-5 py-4 font-semibold text-[17px] sm:px-8"
         >
           {a.today}
         </h2>
         {today.length === 0 ? (
-          <p className="px-4 py-5 text-muted-foreground sm:px-5">
+          <p className="px-5 py-5 text-muted-foreground sm:px-8">
             {a.noneToday}
           </p>
         ) : (
@@ -63,12 +63,12 @@ export async function PhysioAgenda({
       >
         <h2
           id="agenda-week-title"
-          className="border-divider border-b px-4 py-4 font-semibold text-[17px] sm:px-5"
+          className="border-divider border-b px-5 py-4 font-semibold text-[17px] sm:px-8"
         >
           {a.thisWeek}
         </h2>
         {week.length === 0 ? (
-          <p className="px-4 py-5 text-muted-foreground sm:px-5">
+          <p className="px-5 py-5 text-muted-foreground sm:px-8">
             {a.noneThisWeek}
           </p>
         ) : (
@@ -77,7 +77,7 @@ export async function PhysioAgenda({
               key={day.date}
               className="border-divider border-b last:border-b-0"
             >
-              <h3 className="bg-muted px-4 py-2.5 font-semibold text-[13px] text-muted-foreground uppercase tracking-[0.06em] sm:px-5">
+              <h3 className="bg-muted px-5 py-2.5 font-semibold text-[13px] text-muted-foreground uppercase tracking-[0.06em] sm:px-8">
                 {shortDay.format(noon(day.date))}
               </h3>
               <SessionList sessions={day.sessions} />

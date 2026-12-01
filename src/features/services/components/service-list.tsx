@@ -24,7 +24,7 @@ export async function ServiceList({ services }: { services: ServiceRow[] }) {
         >
           <Link
             href={`/clinic/services/${service.id}`}
-            className="flex min-h-11 flex-col gap-1 px-5 py-4 hover:bg-muted focus-visible:bg-muted"
+            className="flex min-h-11 flex-col gap-1 px-5 py-4 hover:bg-muted sm:px-8 focus-visible:bg-muted"
           >
             <span className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
               <span className="font-semibold">{service.name}</span>

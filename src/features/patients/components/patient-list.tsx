@@ -42,7 +42,7 @@ export async function PatientList({ patients }: { patients: ClinicPatient[] }) {
     >
       <div
         aria-hidden="true"
-        className={`hidden border-divider border-b bg-muted px-5 py-2.5 font-semibold text-[13px] text-muted-foreground uppercase tracking-[0.06em] ${COLUMNS}`}
+        className={`hidden border-divider border-b bg-muted px-5 py-2.5 md:px-8 font-semibold text-[13px] text-muted-foreground uppercase tracking-[0.06em] ${COLUMNS}`}
       >
         <span>{p.columns.patient}</span>
         <span>{p.columns.sessions}</span>
@@ -53,7 +53,7 @@ export async function PatientList({ patients }: { patients: ClinicPatient[] }) {
         {patients.map((patient) => (
           <li
             key={patient.id}
-            className={`flex flex-col gap-1 border-divider border-b px-4 py-3.5 last:border-b-0 md:items-center md:px-5 ${COLUMNS}`}
+            className={`flex flex-col gap-1 border-divider border-b px-5 py-3.5 last:border-b-0 md:items-center md:px-8 ${COLUMNS}`}
           >
             <span className="flex min-w-0 flex-col">
               <a

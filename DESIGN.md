@@ -48,7 +48,8 @@ Always a label, never a color alone.
 - Touch targets at least 44px tall. Main calls to action 52px.
 - Small uppercase labels: 13 to 15px, letter spacing 0.06 to 0.08em, weight 600, oak `#7A5232`.
 - No shadows. Separation comes from borders and from the white cards on the warm background.
-- Generous spacing: 16 to 24px inside cards, 24 to 32px between blocks.
+- Generous spacing: 24 to 32px between blocks. Inside every card, lists included, 20px on a phone and 32px from `sm:`, so texts in stacked cards line up (2026-12-01).
+- Clinic space: the content is as wide as the top bar (`max-w-5xl`), so the portfolio bar, the top bar and the cards share the same edges (2026-12-01).
 
 ## Navigation
 
