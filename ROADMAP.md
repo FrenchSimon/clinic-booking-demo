@@ -87,6 +87,7 @@ Asked by Simon on 2026-12-01, after testing the demo in every role.
 - [x] R8.5 Assistant button: a 56 px round button with the chat icon only, its label kept for screen readers and as a tooltip, so it no longer covers the booking steps on a phone (checklist #18)
 - [x] R8.6 After paying for a session less than 24 hours away, the booking page and the confirmation email say it can no longer be cancelled online, instead of offering to cancel up to 24 hours before (checklist #12, #14)
 - [x] R8.7 The assistant suggests the clinic's first assessment to a patient who has never been there, not a follow-up session (checklist #18)
+- [x] R8.8 The assistant's window closes on a click outside it, as it already does with Escape and the back button (checklist #18, asked by Simon on 2026-12-01)
 
 ## Out of scope
 

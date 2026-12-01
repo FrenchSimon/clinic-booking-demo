@@ -87,9 +87,22 @@ export function AssistantChat({
         <MessageCircle aria-hidden className="size-6" />
         <span className="sr-only">{t.open}</span>
       </button>
+      {/* A click on the dimmed backdrop reaches the dialog itself, outside its
+          box: it closes the window. Escape and the back button stay the
+          keyboard ways to close it. */}
+      {/* biome-ignore lint/a11y/useKeyWithClickEvents: Escape already closes a modal dialog. */}
       <dialog
         ref={dialog}
         aria-labelledby="assistant-title"
+        onClick={(e) => {
+          const box = e.currentTarget.getBoundingClientRect();
+          const outside =
+            e.clientX < box.left ||
+            e.clientX > box.right ||
+            e.clientY < box.top ||
+            e.clientY > box.bottom;
+          if (e.target === e.currentTarget && outside) close();
+        }}
         className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none flex-col bg-background text-foreground open:flex backdrop:bg-foreground/40 sm:left-auto sm:w-[420px] sm:border-l"
       >
         <header className="flex items-center gap-1.5 border-b py-3 pr-3 pl-2">
