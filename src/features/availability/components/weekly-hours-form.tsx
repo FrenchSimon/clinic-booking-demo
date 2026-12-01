@@ -3,7 +3,10 @@
 import { startTransition, useActionState, useState } from "react";
 import { FormMessage } from "@/components/field";
 import { Button } from "@/components/ui/button";
-import { OpeningHoursFields } from "@/features/clinics/components/opening-hours-fields";
+import {
+  type HoursStrings,
+  OpeningHoursFields,
+} from "@/features/clinics/components/opening-hours-fields";
 import type { OpeningHours } from "@/features/clinics/schema";
 import { type ScheduleFormState, saveWeeklyHours } from "../actions";
 
@@ -19,9 +22,12 @@ type WeeklyHoursStrings = {
 export function WeeklyHoursForm({
   initial,
   t,
+  hours: hoursStrings,
 }: {
   initial: OpeningHours;
   t: WeeklyHoursStrings;
+  /** Day names and time labels in the page's language. */
+  hours: HoursStrings;
 }) {
   const [state, action, pending] = useActionState<ScheduleFormState, FormData>(
     saveWeeklyHours,
@@ -44,6 +50,7 @@ export function WeeklyHoursForm({
         onChange={setHours}
         errors={state.fieldErrors}
         errorPrefix="weeklyHours"
+        strings={hoursStrings}
         legend={t.legend}
         closedLabel={t.notWorking}
       />
