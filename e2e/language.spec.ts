@@ -14,7 +14,7 @@ test("?lang=fr shows the page in French, the switch goes back to English", async
     "true",
   );
   await expect(
-    page.getByText("Démo de portfolio · cabinet fictif"),
+    page.getByText("Cabinet fictif · site réalisé par Simon Dabin"),
   ).toBeVisible();
 
   // Before hydration the link still works, but drops the rest of the query.
@@ -25,6 +25,6 @@ test("?lang=fr shows the page in French, the switch goes back to English", async
   });
   await expect(page).toHaveURL("/login?next=%2Fbookings");
   await expect(
-    page.getByText("Portfolio demo · fictional clinic"),
+    page.getByText("Fictional clinic · built by Simon Dabin"),
   ).toBeVisible();
 });

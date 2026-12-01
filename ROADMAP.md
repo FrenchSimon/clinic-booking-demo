@@ -80,7 +80,7 @@ Asked by Simon on 2026-11-23: the portfolio's French space links to Kinora in Fr
 
 Asked by Simon on 2026-12-01, after testing the demo in every role.
 
-- [ ] R8.1 Portfolio bar: "Fictional clinic · built by Simon Dabin" instead of "Portfolio demo · fictional clinic" (checklist #19)
+- [x] R8.1 Portfolio bar: "Fictional clinic · built by Simon Dabin" instead of "Portfolio demo · fictional clinic" (checklist #19)
 - [ ] R8.2 Clinic space: the content takes the top bar's width, so the portfolio bar, the top bar, the tabs, the titles and the cards share the same left and right edges; page buttons line up with their title and status pills with each other (checklist #16, #17)
 - [ ] R8.3 Physio's Today tab: "My hours" shows the hours the physio saved, with a link to change them, then the clinic's opening hours, smaller; the weekly hours form names the days in the page's language (checklist #10, #17)
 - [ ] R8.4 Public booking page: a back link above the steps, "All your bookings" for a signed-in patient and "Back to the clinic space" for the owner and the physios (checklist #8, #11)
