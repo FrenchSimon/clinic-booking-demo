@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { answer, checkedReply } from "./conversation";
+import { answer, checkedReply, systemPrompt } from "./conversation";
 import type { Completion } from "./groq";
 import type { NextSlotResult } from "./next-slot";
 
@@ -159,5 +159,15 @@ describe("in French", () => {
     expect(checkedReply("Demain à 14h30.", null, "", "fr")).toContain(
       "page de réservation",
     );
+  });
+});
+
+describe("systemPrompt", () => {
+  it("sends a new patient to the first assessment, not a follow-up", () => {
+    const prompt = systemPrompt("Clinic: Maison Tilleul");
+    expect(prompt).toContain(
+      "A patient who has never been to the clinic books its first assessment",
+    );
+    expect(prompt).toContain("Which session to book is not medical advice.");
   });
 });
