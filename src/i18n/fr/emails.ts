@@ -10,6 +10,8 @@ export const emails: typeof en = {
   confirmation: {
     heading: "Votre séance chez {clinic} est réservée",
     paid: "Payé par carte\u00a0: {price}. Vous pouvez annuler en ligne jusqu’à 24\u00a0heures avant la séance, avec remboursement intégral.",
+    paidLate:
+      "Payé par carte\u00a0: {price}. Votre séance a lieu dans moins de 24\u00a0heures\u00a0: elle ne peut plus être annulée en ligne. Contactez le cabinet si vous ne pouvez pas venir.",
   },
   cancellation: {
     heading: "Votre séance chez {clinic} est annulée",

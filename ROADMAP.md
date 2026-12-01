@@ -85,7 +85,7 @@ Asked by Simon on 2026-12-01, after testing the demo in every role.
 - [x] R8.3 Physio's Today tab: "My hours" shows the hours the physio saved, with a link to change them, then the clinic's opening hours, smaller; the weekly hours form names the days in the page's language (checklist #10, #17)
 - [x] R8.4 Public booking page: a back link above the steps, "All your bookings" for a signed-in patient and "Back to the clinic space" for the owner and the physios (checklist #8, #11)
 - [x] R8.5 Assistant button: a 56 px round button with the chat icon only, its label kept for screen readers and as a tooltip, so it no longer covers the booking steps on a phone (checklist #18)
-- [ ] R8.6 After paying for a session less than 24 hours away, the booking page and the confirmation email say it can no longer be cancelled online, instead of offering to cancel up to 24 hours before (checklist #12, #14)
+- [x] R8.6 After paying for a session less than 24 hours away, the booking page and the confirmation email say it can no longer be cancelled online, instead of offering to cancel up to 24 hours before (checklist #12, #14)
 - [ ] R8.7 The assistant suggests the clinic's first assessment to a patient who has never been there, not a follow-up session (checklist #18)
 
 ## Out of scope

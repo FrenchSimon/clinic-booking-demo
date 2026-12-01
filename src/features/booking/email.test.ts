@@ -27,9 +27,10 @@ describe("confirmationEmail", () => {
     priceCents: 4500,
     link: "https://kinora-booking.vercel.app/bookings/b1",
   };
+  const now = new Date("2026-11-28T12:00:00Z");
 
   it("says what, when, where, the price and how to cancel", () => {
-    const email = confirmationEmail(base);
+    const email = confirmationEmail(base, now);
     expect(email.heading).toBe("Your session at Maison Tilleul is booked");
     expect(email.paragraphs).toEqual([
       "Follow-up with Thomas on Tuesday 1 December at 10:00.",
@@ -42,8 +43,15 @@ describe("confirmationEmail", () => {
     });
   });
 
+  it("does not offer to cancel a session less than 24 hours away", () => {
+    const email = confirmationEmail(base, new Date("2026-11-30T12:00:00Z"));
+    expect(email.paragraphs[2]).toBe(
+      "Paid by card: €45.00. Your session is less than 24 hours away, so it can no longer be cancelled online. Contact the clinic if you cannot come.",
+    );
+  });
+
   it("still reads well when the physio has no name yet", () => {
-    const email = confirmationEmail({ ...base, physioName: null });
+    const email = confirmationEmail({ ...base, physioName: null }, now);
     expect(email.paragraphs[0]).toBe(
       "Follow-up with your physio on Tuesday 1 December at 10:00.",
     );
@@ -124,12 +132,13 @@ describe("emails in French", () => {
     link: "https://kinora-booking.vercel.app/bookings/b1",
     locale: "fr" as const,
   };
+  const now = new Date("2026-11-28T12:00:00Z");
 
   it("writes the date, the price and the physio the French way", () => {
     expect(formatSessionTime(base.startsAt, "fr")).toBe(
       "mardi 1 décembre à 10:00",
     );
-    const email = confirmationEmail(base);
+    const email = confirmationEmail(base, now);
     expect(email.heading).toBe("Votre séance chez Maison Tilleul est réservée");
     expect(email.paragraphs[0]).toBe(
       "Séance de suivi avec votre kiné le mardi 1 décembre à 10:00.",

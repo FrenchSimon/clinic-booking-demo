@@ -11,6 +11,8 @@ export const mine = {
   physio: "Physio",
   back: "All your bookings",
   bookingBy: "Booking by Kinora",
+  /** A paid session less than 24 hours away: the cancel section says why it cannot be cancelled. */
+  paidOnly: "Paid by card.",
   headlines: {
     confirmed: {
       title: "Your session is booked",

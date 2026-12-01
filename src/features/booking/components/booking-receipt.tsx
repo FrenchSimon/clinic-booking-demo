@@ -5,14 +5,22 @@ import type { Dictionary } from "@/i18n/dictionaries";
 import { dateFormat } from "@/i18n/format";
 import { fill, type Locale } from "@/i18n/locale";
 import { getDictionary } from "@/i18n/server";
+import { canCancel } from "../history";
 import type { MyBooking } from "../queries";
 import { EmailCallout, type EmailNotice } from "./email-notice";
 import { StatusPill } from "./status-pill";
 
 type Strings = Dictionary["booking"]["mine"];
 
-/** The headline, telling a patient's own cancellation from a late payment. */
-function headline(booking: MyBooking, t: Strings, locale: Locale) {
+/**
+ * The headline, telling a patient's own cancellation from a late payment. A
+ * paid session less than 24 hours away is no longer cancellable online: the
+ * cancel section below says so, the headline only says it is paid.
+ */
+function headline(booking: MyBooking, t: Strings, locale: Locale, now: Date) {
+  if (booking.status === "confirmed" && !canCancel(booking, now)) {
+    return { title: t.headlines.confirmed.title, text: t.paidOnly };
+  }
   if (booking.cancelledAt === null) return t.headlines[booking.status];
   if (booking.status === "refunded") {
     return {
@@ -43,7 +51,7 @@ export async function BookingReceipt({
     minute: "2-digit",
     hourCycle: "h23",
   });
-  const { title, text } = headline(booking, t, locale);
+  const { title, text } = headline(booking, t, locale, new Date());
   const rows = [
     [t.rows.session, booking.serviceName],
     [t.rows.physio, booking.physioName ?? t.physio],

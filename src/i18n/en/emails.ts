@@ -13,6 +13,8 @@ export const emails = {
   confirmation: {
     heading: "Your session at {clinic} is booked",
     paid: "Paid by card: {price}. You can cancel online up to 24 hours before for a full refund.",
+    paidLate:
+      "Paid by card: {price}. Your session is less than 24 hours away, so it can no longer be cancelled online. Contact the clinic if you cannot come.",
   },
   cancellation: {
     heading: "Your session at {clinic} is cancelled",

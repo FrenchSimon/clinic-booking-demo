@@ -3,6 +3,7 @@ import { formatEuros } from "@/features/services/schema";
 import { dictionaries } from "@/i18n/dictionaries";
 import { dateFormat, timeFormat } from "@/i18n/format";
 import { fill, type Locale } from "@/i18n/locale";
+import { canCancel } from "./history";
 
 // Built where no request exists (the webhook, the reminder job), so each
 // email takes the patient's language instead of reading it.
@@ -56,9 +57,14 @@ function frame(input: Session, locale: Locale) {
   };
 }
 
-/** The email a patient gets once their session is paid (checklist #14). */
+/**
+ * The email a patient gets once their session is paid (checklist #14). A
+ * session less than 24 hours away at `now` can no longer be cancelled online
+ * (#12), so the email says so instead of offering it.
+ */
 export function confirmationEmail(
   input: Session & { priceCents: number },
+  now: Date,
 ): EmailContent {
   const locale = input.locale ?? "en";
   const t = dictionaries[locale].emails;
@@ -67,9 +73,14 @@ export function confirmationEmail(
     paragraphs: [
       `${describe(input, locale)}.`,
       fill(t.address, { address: input.clinicAddress }),
-      fill(t.confirmation.paid, {
-        price: formatEuros(input.priceCents, locale),
-      }),
+      fill(
+        canCancel({ status: "confirmed", startsAt: input.startsAt }, now)
+          ? t.confirmation.paid
+          : t.confirmation.paidLate,
+        {
+          price: formatEuros(input.priceCents, locale),
+        },
+      ),
     ],
     ...frame(input, locale),
   };
