@@ -44,6 +44,8 @@ const nextConfig: NextConfig = {
             key: "Permissions-Policy",
             value: "camera=(), microphone=(), geolocation=()",
           },
+          // Portfolio demo: keep every page out of search engines.
+          { key: "X-Robots-Tag", value: "noindex, nofollow" },
         ],
       },
     ];
